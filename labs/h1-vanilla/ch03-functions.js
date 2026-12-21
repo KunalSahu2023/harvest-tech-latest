@@ -1,19 +1,7 @@
 "use strict"; // strict mode: a plain fn() call gets this = undefined (chapter 3.3)
-
-// helpers from chapter 2 (copied for now - chapter 5 turns them into an import)
-const rupeesToPaise = (text) => {
-    if (typeof text !== "string") return null;
-    const cleaned = text.replaceAll("₹", "").replaceAll(",", "").replaceAll(" ", "").trim();
-    if (cleaned === "") return null;
-    const n = Number(cleaned);
-    return Number.isNaN(n) || n < 0 ? null : Math.round(n * 100);
-};
-const formatINR = (paise) =>
-    new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(paise / 100);
+import { rupeesToPaise, formatINR } from "./money.js"; // chapter 5: one shared module instead of a copy
 
 // ---------- A. Four ways to write a function ----------
-console.log("\n--- A. function forms ---");
-
 function addGst(paise, rate = 0.05) {          // declaration + default parameter
     return paise + Math.round(paise * rate);
 }
