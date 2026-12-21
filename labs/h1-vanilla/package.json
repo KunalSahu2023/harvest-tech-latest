@@ -1,0 +1,6 @@
+{
+  "name": "h1-vanilla",
+  "private": true,
+  "type": "module",
+  "description": "HarvestTech H1: Kisan Khata in plain JavaScript (PDF chapters 1-8)"
+}
