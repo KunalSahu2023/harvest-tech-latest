@@ -1,11 +1,11 @@
-const gstrate = 0.05; // gst on fertilizers 5%
+const gstRate = 0.05; // gst on fertilizers 5%
 let totalPaise = 0;
 
-function addPurchase(price){
-    totalPaise+= price+price*gstrate;
+function addPurchase(pricePaise){
+    totalPaise+= pricePaise + Math.round(pricePaise * gstRate)
     return totalPaise;
 }
 
 console.log(addPurchase(135000)); // DAP bag 1350
-console.log(addPurchase(2660)); // Urea bag 266
+console.log(addPurchase(26600)); // Urea bag 266
 console.table([{item: "DAP", paise: 141750}, {item: "Urea", paise: 27930}])
