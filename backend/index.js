@@ -25,6 +25,10 @@ app.post("/register", async (req, res) => {
     if (!name || !email || !password) {
         return res.status(400).json({ message: "Name, email and password are required." });
     }
+    // Chapter 2: JSON can carry numbers too - {"email": 12345} would crash email.toLowerCase() with a 500
+    if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string") {
+        return res.status(400).json({ message: "Name, email and password must be text." });
+    }
     if (password.length < 6) {
         return res.status(400).json({ message: "Password must be at least 6 characters." });
     }
@@ -55,6 +59,9 @@ app.post("/login", async (req, res) => {
 
     if (!email || !password) {
         return res.status(400).json({ message: "Email and password are required." });
+    }
+    if (typeof email !== "string" || typeof password !== "string") {
+        return res.status(400).json({ message: "Email and password must be text." });
     }
 
     try {
