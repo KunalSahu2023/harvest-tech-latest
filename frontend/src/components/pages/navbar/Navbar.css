@@ -72,3 +72,14 @@
     border-radius: 6px;
     padding: 5px;
 }
+
+/* the Logout <button> uses the same font as the Dashboard/Login links */
+.account button{
+    font-family: inherit;
+}
+/* "Hi, Kunal" next to the buttons when logged in */
+.account .hello{
+    color: green;
+    font-weight: 700;
+    white-space: nowrap;
+}

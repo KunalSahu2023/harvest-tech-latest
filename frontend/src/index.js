@@ -13,7 +13,9 @@ import Profile from './components/pages/dashboard/Profile';
 import Event from './components/pages/dashboard/Event';
 import Login from './components/pages/account/Login';
 import Register from './components/pages/account/Register';
-import NotFound from './components/pages/notfound/NotFound';
+import RequireLogin from "./components/pages/account/RequireLogin";
+import NotFound from "./components/pages/notfound/NotFound";
+
 import './responsive.css'; // last CSS import: tablet + phone layouts win over the page CSS
 
 const router = createBrowserRouter(
@@ -27,13 +29,15 @@ const router = createBrowserRouter(
       <Route path='service' element={<Service />} />
       <Route path='contact' element={<Contact />} />
 
-    <Route path='/dashboard' element={<Dashboard />} />
-      <Route path='/dashboard/blog' element={<DashboardBlog />} />
-      <Route path='/dashboard/weather' element={<Weather/>} />
-      <Route path='/dashboard/profile' element={<Profile />} />
-      <Route path='/dashboard/event' element={<Event />} />
-      {/* any unknown URL shows a 404 page instead of a blank screen */}
-      <Route path='*' element={<NotFound />} />
+        {/* dashboard pages: logged-out visitors are sent to /login */}
+        <Route path='/dashboard/' element={<RequireLogin><Dashboard /></RequireLogin>} />
+        <Route path='/dashboard/blog' element={<RequireLogin><DashboardBlog /></RequireLogin>} />
+        <Route path='/dashboard/weather' element={<RequireLogin><Weather/></RequireLogin>} />
+        <Route path='/dashboard/profile' element={<RequireLogin><Profile /></RequireLogin>} />
+        <Route path='/dashboard/event' element={<RequireLogin><Event /></RequireLogin>} />
+
+        {/* any unknown URL shows a 404 page instead of a blank screen */}
+        <Route path='*' element={<NotFound />} />
       </>
   )
 )
