@@ -1,8 +1,10 @@
 "use strict"; // strict mode: a plain fn() call gets this = undefined (chapter 3.3)
+
 import { rupeesToPaise, formatINR } from "./money.js"; // chapter 5: one shared module instead of a copy
 
 // ---------- A. Four ways to write a function ----------
-function addGst(paise, rate = 0.05) {          // declaration + default parameter
+console.log("\n--- A. function forms ---");
+function addGst(paise, rate = 0.05) {          // declaration + default parameter        // declaration + default parameter
     return paise + Math.round(paise * rate);
 }
 const discount = function (paise, percent) {     // function expression
