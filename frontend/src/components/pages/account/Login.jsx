@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import './Account.css';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { FaAt, FaKey, FaArrowLeft } from 'react-icons/fa';
 import axios from "axios";
+import {getUser, saveUser} from './session';
 
 const Login = () => {
 
@@ -13,15 +14,18 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
-    const registered = location.state?.registered;   // set by Register after a successful sign-up
+
+    const registered = location.state?.registered; // set by Register after a successful sign-up
+    const goTo = location.state?.from ?? "/dashboard"; // set by RequireLogin: the page the user wanted
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
         setLoading(true);
         try {
-            await axios.post("/login", { email, password });
-            navigate("/dashboard");                      // any 2xx status means success
+            const res = await axios.post("/login", { email, password });
+            saveUser({ name: res.data.name, email });  // remember who is logged in (session.js)
+            navigate(goTo, { replace: true }); // any 2xx status means success
         } catch (err) {
             // err.response is undefined when the backend is down - don't read .data from it blindly
             setError(err.response?.data?.message ?? "Server not reachable. Try again later.");
@@ -29,6 +33,10 @@ const Login = () => {
             setLoading(false);
         }
     };
+
+    if (getUser()) {
+        return <Navigate to="/dashboard" replace />;     // already logged in: no need to see the form
+    }
 
     return (
         <>
