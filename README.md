@@ -11,19 +11,23 @@ It was built in 2024 as a college MERN project (MongoDB, Express.js, React, Node
 | `v1.1` | The same app with bugs and bad code fixed (see the list below) |
 | `v1.2` | Responsive on phones and tablets; runs with a local MongoDB (the college Atlas cluster was deleted) |
 
-## Features
+- **About:** mission and goals
 
-- **Home:** hero video and an FAQ accordion about HarvestTech
-- **About:** mission, goals and the team
-- **Our Services:** E-Learning, Marketplace Price, Government Schemes, Localized Language, Weather, Crop Management (only Government Schemes has a page so far)
-- **Government Schemes:** agriculture and farmer-security schemes (PM-KISAN, PMFBY, KCC, eNAM ...)
-- **Contact:** address, phone, email and a form that opens your mail app with the message filled in
-- **Account:** register and login (Express + MongoDB)
-- **Dashboard:** Kharif crop guide and a weather panel
+# HarvestTech (v2 · latest)
 
-**Known limits of v1:** the weather, crop and scheme content is static sample data (no API). Login does not create a
-session, so the dashboard is not protected. Passwords are hashed with md5, which is not safe for real use.
-These are fixed in the new version.
+HarvestTech is a web platform for farmers: farming guides, government schemes, a weather dashboard and user accounts.
+It started in 2024 as a college MERN project by **Kunal Sahu** (frontend) and **Naman Jha** (backend). This repository
+is the new version, rebuilt step by step by Kunal Sahu while learning JavaScript, TypeScript, React and React Native.
+
+> **The college code is kept unchanged** in [Harvest-Tech](https://github.com/KunalSahu2023/Harvest-Tech).
+> To see everything that changed since college: `git diff college-v1..main`
+
+| Tag | What it is |
+|---|---|
+| `college-v1` | The original code, exactly as submitted in college |
+| `v1.1` | The same app with bugs and bad code fixed (see the list below) |
+| `v1.2` | Responsive on phones and tablets; runs with a local MongoDB (the college Atlas cluster was deleted) |
+
 
 ## Tech stack
 
