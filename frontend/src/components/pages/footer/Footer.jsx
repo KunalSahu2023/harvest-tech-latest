@@ -19,9 +19,9 @@ const Footer = () => {
                     <a href="https://github.com/KunalSahu2023/Harvest-Tech" target="_blank" rel="noreferrer"><FaGithub className='github' /></a>
                 </div>
                 <div className="copyright">
-                    <p> © 2024 Harvest Tech </p>
+                    <p> © 2026 Harvest Tech </p>
                 </div>
-                <p className="name">Designed & implemented by Kunal Sahu & Naman Jha .</p>
+                <p className="name">Made by Kunal Sahu - Software Developer</p>
             </div>
         </>
     )
