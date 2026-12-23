@@ -2,7 +2,7 @@
 
 HarvestTech is a web platform for farmers: farming guides, government schemes, a weather dashboard and user accounts.
 It was built in 2024 as a college MERN project (MongoDB, Express.js, React, Node.js) by **Kunal Sahu** (frontend) and
-**Naman Jha** (backend), guided by **Er. Yashwant Dev**.
+**Naman Jha** (backend).
 
 > **This repository is kept as the "before" version.** It only receives bug fixes. The improved version
 > (Vite + React + TypeScript, live weather API, proper auth, tests) is built in a new repository.
@@ -103,8 +103,3 @@ Harvest-Tech/
 - The backend reads `MONGODB_URI` from `backend/.env` (default: local MongoDB); `.env.example` added
 - The server stops with a clear message when MongoDB is unreachable, instead of never starting
 - `npm run dev` uses Node's built-in `--watch` (nodemon was never installed)
-
-## Team
-- **Kunal Sahu:** frontend · [GitHub](https://github.com/KunalSahu2023)
-- **Naman Jha:** backend · [GitHub](https://github.com/virtuallynaman)
-- **Er. Yashwant Dev:** project guide
